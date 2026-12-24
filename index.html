@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BPL Season 3 (2027) — Player Registration | Baliajodi Premier League, Kendrapada</title>
+  <meta name="description" content="Official Player Registration Portal for Baliajodi Premier League (BPL) Season 3 — 2027, Baliajodi, Kendrapada, Odisha. Registration Fee: ₹50." />
+  <link rel="icon" type="image/svg+xml" href="assets/images/bpl-crest.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img src="assets/images/bpl-crest.svg" alt="BPL Crest" />
+        <div class="brand-text">
+          <strong>BPL Season 3</strong>
+          <span>Baliajodi • Kendrapada</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link hide-sm" href="#status">My Pass</a>
+        <a class="nav-link hide-sm" href="#rules">Rules</a>
+        <a class="nav-link" id="navAdminLink" href="admin.html">Admin</a>
+        <a class="nav-link nav-cta" href="#register">Register ₹50</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badges">
+          <span class="pill pill-live" id="regStatusPill">
+            <span class="pill-dot"></span>
+            <span id="regStatusText">Registration Open</span>
+          </span>
+          <span class="pill pill-location" id="locationPill">Baliajodi • Kendrapada • Odisha</span>
+        </div>
+
+        <h1>
+          Baliajodi <span class="gold">Premier League</span><br />
+          Season 3 · 2027
+        </h1>
+        <p class="hero-sub">
+          Apne gaon ke sabse bade cricket league ke liye online player registration karein.
+          Form bharein, <strong>₹50 UPI fee</strong> pay karein, aur turant apna
+          <strong>BPL Digital Player Pass</strong> download karein!
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#register">Register Now (₹50)</a>
+          <a class="btn btn-outline-light" href="#status">Check My Status</a>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-box">
+            <span class="k">Player Fee</span>
+            <span class="v gold" id="heroFee">₹50</span>
+          </div>
+          <div class="meta-box">
+            <span class="k">Season / Year</span>
+            <span class="v" id="heroSeason">S3 · 2027</span>
+          </div>
+          <div class="meta-box">
+            <span class="k">Venue</span>
+            <span class="v" id="heroVenue" style="font-size:1rem; line-height:1.2;">Baliajodi Ground</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-crest-card" aria-label="Tournament Emblem">
+        <img src="assets/images/bpl-crest.svg" alt="Baliajodi Premier League Season 3 Official Emblem" />
+        <div class="season-tag" id="crestSeasonTag">Season 3 • 2027</div>
+        <p id="crestDeadline">Opening Soon · Limited Slots</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Live Stats Strip -->
+  <div class="stats-strip">
+    <div class="container">
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-item">
+          <span class="stat-num" id="statTotal">—</span>
+          <span class="stat-lbl" id="statLbl1">Total Registered</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num accent-green" id="statVerified">—</span>
+          <span class="stat-lbl" id="statLbl2">Verified Players</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num accent-gold" id="statPending">—</span>
+          <span class="stat-lbl" id="statLbl3">Pending Check</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="statSlots">—</span>
+          <span class="stat-lbl" id="statLbl4">Slots Left</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Player Registration Section -->
+  <section class="section" id="register">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Online Player Entry</span>
+        <h2>Player Registration Form</h2>
+        <p>Sirf 2 minute mein registration complete karein • Registration Fee: <strong id="formFeeHeading">₹50</strong> (Direct UPI, 0% extra charge)</p>
+      </div>
+
+      <div class="card">
+        <div id="modeBanner" class="banner banner-info hidden">
+          <div>
+            <strong id="modeBannerTitle">Preview Mode</strong>
+            <span id="modeBannerText"></span>
+          </div>
+        </div>
+
+        <div id="closedBanner" class="banner banner-err hidden">
+          <div>
+            <strong>Registration Closed</strong>
+            Abhi Season 3 registration band hai. Kripya BPL Committee se sampark karein.
+          </div>
+        </div>
+
+        <!-- Stepper -->
+        <div class="stepper" role="tablist" aria-label="Registration Steps">
+          <div class="step-item active" id="stepInd1">
+            <span class="step-num">1</span>
+            <span>Player Details</span>
+          </div>
+          <div class="step-item" id="stepInd2">
+            <span class="step-num">2</span>
+            <span>Pay ₹50 (UPI)</span>
+          </div>
+          <div class="step-item" id="stepInd3">
+            <span class="step-num">3</span>
+            <span>Player Pass</span>
+          </div>
+        </div>
+
+        <!-- STEP 1: Player Details -->
+        <form id="playerForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Full Name / पूरा नाम <span class="req">*</span></label>
+              <input class="input" id="fullName" name="fullName" type="text" placeholder="e.g. Subham Panda" autocomplete="name" required />
+              <div class="field-error" data-err="fullName"></div>
+            </div>
+
+            <div class="field">
+              <label for="fatherName">Father's / Guardian Name <span class="req">*</span></label>
+              <input class="input" id="fatherName" name="fatherName" type="text" placeholder="e.g. Ramesh Panda" required />
+              <div class="field-error" data-err="fatherName"></div>
+            </div>
+
+            <div class="field">
+              <label for="phone">Mobile / WhatsApp Number <span class="req">*</span> <span class="hint">(10 digit)</span></label>
+              <input class="input" id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" required />
+              <div class="field-error" data-err="phone"></div>
+            </div>
+
+            <div class="field">
+              <label for="age">Age / उम्र <span class="req">*</span></label>
+              <input class="input" id="age" name="age" type="number" min="12" max="60" placeholder="e.g. 21" required />
+              <div class="field-error" data-err="age"></div>
+            </div>
+
+            <div class="field full">
+              <label for="village">Village / Sahi / Ward <span class="req">*</span></label>
+              <input class="input" id="village" name="village" type="text" value="Baliajodi, Kendrapada" placeholder="Baliajodi, Ward / Sahi" required />
+              <div class="field-error" data-err="village"></div>
+            </div>
+
+            <div class="field full">
+              <label>Playing Role / खिलाड़ी की भूमिका <span class="req">*</span></label>
+              <div class="role-grid">
+                <label class="role-card">
+                  <input type="radio" name="role" value="Batsman" />
+                  <div class="role-face">
+                    <span class="ico">🏏</span>
+                    <strong>Batsman</strong>
+                    <small>Specialist batter</small>
+                  </div>
+                </label>
+                <label class="role-card">
+                  <input type="radio" name="role" value="Bowler" />
+                  <div class="role-face">
+                    <span class="ico">🎯</span>
+                    <strong>Bowler</strong>
+                    <small>Pace / Spin</small>
+                  </div>
+                </label>
+                <label class="role-card">
+                  <input type="radio" name="role" value="All-Rounder" checked />
+                  <div class="role-face">
+                    <span class="ico">⭐</span>
+                    <strong>All-Rounder</strong>
+                    <small>Bat &amp; Ball</small>
+                  </div>
+                </label>
+                <label class="role-card">
+                  <input type="radio" name="role" value="Wicket-Keeper" />
+                  <div class="role-face">
+                    <span class="ico">🧤</span>
+                    <strong>Wicket-Keeper</strong>
+                    <small>WK / Batter</small>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="battingStyle">Batting Style</label>
+              <select class="select" id="battingStyle" name="battingStyle">
+                <option value="Right-Hand Bat">Right-Hand Bat</option>
+                <option value="Left-Hand Bat">Left-Hand Bat</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="bowlingStyle">Bowling Style</label>
+              <select class="select" id="bowlingStyle" name="bowlingStyle">
+                <option value="Right-Arm Medium">Right-Arm Medium</option>
+                <option value="Right-Arm Fast">Right-Arm Fast</option>
+                <option value="Right-Arm Spin">Right-Arm Spin</option>
+                <option value="Left-Arm Fast / Medium">Left-Arm Fast / Medium</option>
+                <option value="Left-Arm Spin">Left-Arm Spin</option>
+                <option value="Not Applicable">Not Applicable</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="jerseySize">Jersey Size <span class="req">*</span></label>
+              <select class="select" id="jerseySize" name="jerseySize">
+                <option value="S">S (36)</option>
+                <option value="M">M (38)</option>
+                <option value="L" selected>L (40)</option>
+                <option value="XL">XL (42)</option>
+                <option value="XXL">XXL (44)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="jerseyNumber">Preferred Jersey No. <span class="hint">(Optional)</span></label>
+              <input class="input" id="jerseyNumber" name="jerseyNumber" type="text" maxlength="3" inputmode="numeric" placeholder="e.g. 7, 18, 45" />
+            </div>
+
+            <div class="field full">
+              <label for="photoInput">Player Photo <span class="hint">(Optional — Digital Pass par dikhega)</span></label>
+              <div class="upload-box">
+                <div class="upload-preview" id="photoPreview">👤</div>
+                <div class="upload-meta">
+                  <input type="file" id="photoInput" accept="image/*" />
+                  <small>Passport/selfie photo upload karein (automatic compress ho jayegi).</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <span style="font-size:0.84rem; color:var(--text-muted);">
+              Next step: <strong>₹<span id="nextFeeText">50</span> UPI Payment</strong>
+            </span>
+            <button type="submit" class="btn btn-green" id="toPaymentBtn">
+              Proceed to ₹50 Payment →
+            </button>
+          </div>
+        </form>
+
+        <!-- STEP 2: ₹50 UPI Payment -->
+        <div id="paymentStep" class="hidden">
+          <div id="upiPlaceholderWarn" class="banner banner-warn hidden">
+            <div>
+              <strong>Organizer Notice: Placeholder UPI ID</strong>
+              Abhi <code>assets/js/config.js</code> mein demo UPI ID set hai. Live karne se pehle apna asli PhonePe/GPay UPI ID zaroor update karein!
+            </div>
+          </div>
+
+          <div class="pay-layout">
+            <div class="qr-panel">
+              <div class="fee-chip">Registration Fee: <strong id="qrFeeDisplay">₹50</strong></div>
+              <div class="qr-frame" id="qrBox"></div>
+              <div style="font-weight:700; font-size:0.94rem;" id="upiPayeeName">Sagar Swain</div>
+              <div class="upi-id-row">
+                <code id="upiIdText">6371247306@fam</code>
+                <button type="button" class="btn btn-outline-light btn-sm" id="copyUpiBtn" style="min-height:30px; padding:0.2rem 0.6rem;">Copy</button>
+              </div>
+              <a class="btn btn-gold" id="upiDeepLink" href="#" style="width:100%;">
+                Pay ₹50 in UPI App (PhonePe / GPay)
+              </a>
+              <div class="upi-apps">
+                <span class="upi-app-tag">PhonePe</span>
+                <span class="upi-app-tag">Google Pay</span>
+                <span class="upi-app-tag">Paytm</span>
+                <span class="upi-app-tag">FamPay</span>
+                <span class="upi-app-tag">BHIM</span>
+              </div>
+              <p style="font-size:0.75rem; color:var(--text-light-muted); margin:0.75rem 0 0;">
+                Mobile se directly button dabayein ya QR scan karke exact <strong>₹50</strong> pay karein.
+              </p>
+            </div>
+
+            <div>
+              <div class="summary-mini" id="playerMiniSummary"></div>
+
+              <form id="paymentForm" novalidate>
+                <div class="form-grid" style="grid-template-columns:1fr;">
+                  <div class="field">
+                    <label for="utr">12-Digit UTR / Transaction Ref. No. <span class="req">*</span></label>
+                    <input class="input" id="utr" name="utr" type="text" maxlength="24" placeholder="e.g. 435912345678" required />
+                    <div class="field-error" data-err="utr"></div>
+                    <small style="color:var(--text-muted); font-size:0.78rem;">
+                      Payment ke baad PhonePe / GPay receipt mein <strong>UTR / UPI Ref No.</strong> dikhta hai.
+                    </small>
+                  </div>
+
+                  <div class="field">
+                    <label for="screenshotInput">Payment Screenshot <span class="hint">(Optional — WhatsApp par bhi attach karein)</span></label>
+                    <div class="upload-box">
+                      <div class="upload-preview" id="screenshotPreview">🧾</div>
+                      <div class="upload-meta">
+                        <input type="file" id="screenshotInput" accept="image/*" />
+                        <small>JPG / PNG receipt (WhatsApp chat mein screenshot zaroor bhejein).</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="banner banner-info" style="margin-top:1rem;">
+                  <div>
+                    <strong>Manual Verification Note</strong>
+                    Submit karne ke baad green <b>Send on WhatsApp</b> button dabayein aur apni detail + screenshot <b>Sagar Swain (9040047306)</b> ko bhej dein. Verification ke baad aapki entry confirm hogi.
+                  </div>
+                </div>
+
+                <div id="submitError" class="banner banner-err hidden"></div>
+
+                <div class="form-actions">
+                  <button type="button" class="btn btn-outline" id="backToStep1Btn">← Edit Details</button>
+                  <button type="submit" class="btn btn-green" id="finalSubmitBtn">
+                    Submit Registration ✓
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Confirmation & Digital Player Pass -->
+        <div id="successStep" class="hidden">
+          <div class="banner banner-ok" id="successBanner" style="max-width:600px; margin:0 auto 1.2rem; justify-content:center; text-align:center;">
+            <div>
+              <strong id="successTitle">Registration Successfully Submitted!</strong>
+              <span id="successSubtitle">Apna <b>Registration ID</b> save kar lein aur niche se <b>Player Pass</b> download karein.</span>
+            </div>
+          </div>
+
+          <div id="confirmPassContainer"></div>
+
+          <div class="pass-actions">
+            <button type="button" class="btn btn-wa" id="shareWaBtn">Send to Organizer WhatsApp</button>
+            <button type="button" class="btn btn-gold" id="downloadPassBtn">Download Player Pass (PNG)</button>
+            <button type="button" class="btn btn-outline" onclick="window.print()">Print Slip</button>
+            <button type="button" class="btn btn-dark" id="registerAnotherBtn">Register Another Player</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status Lookup Section -->
+  <section class="section" id="status" style="padding-top:0.6rem;">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Player Pass</span>
+        <h2 id="lookupHeading">Check Registration Status</h2>
+        <p id="lookupSub">Apna 10-digit Mobile Number ya Registration ID (e.g. <code>BPL27-001</code>) daalkar apna status aur Player Pass dekhein.</p>
+      </div>
+
+      <div class="card">
+        <form id="lookupForm" class="lookup-bar">
+          <input class="input" id="lookupInput" type="text" placeholder="Enter Mobile Number or BPL27-001" required />
+          <button type="submit" class="btn btn-dark" id="lookupBtn">Check Status</button>
+        </form>
+
+        <div id="lookupError" class="banner banner-err hidden" style="max-width:600px; margin:0 auto;"></div>
+        <div id="lookupResult" class="hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rules & Contacts -->
+  <section class="section" id="rules" style="padding-top:0.6rem;">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Tournament Info</span>
+        <h2>Rules &amp; Organizer Helpdesk</h2>
+        <p>Registration se pehle ye rules zaroor padh lein. Koi doubt ho to committee ko call ya WhatsApp karein.</p>
+      </div>
+
+      <div class="rules-grid" id="rulesGrid"></div>
+      <div class="contact-grid" id="contactGrid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#fff;">Baliajodi Premier League (BPL) — Season 3 · 2027</strong><br />
+        Baliajodi, Kendrapada, Odisha • Official Free Player Registration Portal
+      </div>
+      <div>
+        <a href="#register">Register ₹50</a> &nbsp;•&nbsp;
+        <a href="#status">My Pass</a>
+        <span id="footerAdminWrap"> &nbsp;•&nbsp; <a href="admin.html">Organizer Admin</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/qr.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/pass.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

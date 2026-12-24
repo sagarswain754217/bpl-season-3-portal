@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organizer Admin Panel — BPL Season 3 (2027)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/bpl-crest.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/images/bpl-crest.svg" alt="BPL Crest" />
+        <div class="brand-text">
+          <strong>BPL Season 3 Admin</strong>
+          <span>Baliajodi • Kendrapada</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link" href="index.html">← Registration Portal</a>
+        <button class="nav-link hidden" id="logoutBtn" style="background:rgba(255,255,255,0.08); border:0; cursor:pointer;">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="admin-hero no-print">
+    <div class="container admin-hero-inner">
+      <div>
+        <h1>Organizer Verification Desk</h1>
+        <p id="adminSub">Baliajodi Premier League • Season 3 (2027) • ₹50 Player Registration Manager</p>
+      </div>
+      <div class="row-actions hidden" id="adminTopActions">
+        <button class="btn btn-gold btn-sm" id="addManualBtn">+ Offline Cash Entry</button>
+        <button class="btn btn-outline-light btn-sm" id="exportCsvBtn">Download CSV (Excel)</button>
+        <button class="btn btn-outline-light btn-sm" onclick="window.print()">Print Roster</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login Card -->
+  <section class="section" id="loginSection">
+    <div class="container">
+      <div class="card login-wrap">
+        <h2 style="font-family:var(--font-display); text-transform:uppercase; margin:0 0 0.35rem; font-size:1.55rem;">Admin Login</h2>
+        <p style="margin:0 0 1.2rem; color:var(--text-muted); font-size:0.9rem;">
+          Organizer PIN daalkar ₹50 payment verify aur players manage karein.
+        </p>
+
+        <div id="adminModeNotice" class="banner banner-info">
+          <div>
+            <strong>Mode: Detecting...</strong>
+            <span id="adminModeNoticeText">Checking backend connection...</span>
+          </div>
+        </div>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="pinInput">Organizer PIN / Password</label>
+            <input class="input" id="pinInput" type="password" placeholder="Enter Admin PIN" autocomplete="current-password" required />
+          </div>
+          <div id="loginError" class="banner banner-err hidden" style="margin-top:0.85rem;"></div>
+          <button type="submit" class="btn btn-green" style="width:100%; margin-top:1rem;" id="loginBtn">
+            Open Dashboard
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section class="section hidden" id="dashboardSection">
+    <div class="container">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="k">Total Players</div>
+          <div class="v" id="kpiTotal">0</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="k">Verified</div>
+          <div class="v" id="kpiVerified">0</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="k">Pending</div>
+          <div class="v" id="kpiPending">0</div>
+        </div>
+        <div class="kpi-card red">
+          <div class="k">Rejected</div>
+          <div class="v" id="kpiRejected">0</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="k">Verified Fee</div>
+          <div class="v" id="kpiVerifiedFee">₹0</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="k">Pending Fee</div>
+          <div class="v" id="kpiPendingFee">₹0</div>
+        </div>
+      </div>
+
+      <div class="toolbar no-print">
+        <div class="toolbar-filters">
+          <input class="input" id="searchInput" type="search" placeholder="Search name, mobile, Reg ID, UTR..." />
+          <select class="select" id="statusFilter">
+            <option value="ALL">All Status</option>
+            <option value="PENDING">Pending Only</option>
+            <option value="VERIFIED">Verified Only</option>
+            <option value="REJECTED">Rejected Only</option>
+          </select>
+          <select class="select" id="roleFilter">
+            <option value="ALL">All Roles</option>
+            <option value="Batsman">Batsman</option>
+            <option value="Bowler">Bowler</option>
+            <option value="All-Rounder">All-Rounder</option>
+            <option value="Wicket-Keeper">Wicket-Keeper</option>
+          </select>
+        </div>
+        <button class="btn btn-outline btn-sm" id="refreshBtn">↻ Refresh</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Reg ID</th>
+              <th>Player</th>
+              <th>Mobile / Village</th>
+              <th>Role &amp; Kit</th>
+              <th>₹50 Payment / UTR</th>
+              <th>Status</th>
+              <th class="no-print">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="playersTbody">
+            <tr><td colspan="7" style="text-align:center; padding:2rem; color:var(--text-muted);">Loading players...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Image Preview Modal -->
+  <div class="modal-backdrop hidden" id="imgModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="imgModalTitle">Payment Screenshot</h3>
+        <button class="btn btn-outline btn-sm" id="closeImgModal">Close</button>
+      </div>
+      <img id="imgModalEl" class="modal-img" alt="Preview" />
+      <p id="imgModalMeta" style="font-size:0.84rem; color:var(--text-muted); margin:0.75rem 0 0;"></p>
+    </div>
+  </div>
+
+  <!-- Add Offline Cash Player Modal -->
+  <div class="modal-backdrop hidden" id="manualModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Add Offline Cash Player</h3>
+        <button class="btn btn-outline btn-sm" id="closeManualModal">Close</button>
+      </div>
+      <form id="manualForm">
+        <div class="form-grid">
+          <div class="field">
+            <label>Full Name *</label>
+            <input class="input" name="fullName" required />
+          </div>
+          <div class="field">
+            <label>Father's Name *</label>
+            <input class="input" name="fatherName" required />
+          </div>
+          <div class="field">
+            <label>Mobile (10 digit) *</label>
+            <input class="input" name="phone" maxlength="10" inputmode="numeric" required />
+          </div>
+          <div class="field">
+            <label>Age *</label>
+            <input class="input" name="age" type="number" min="12" max="60" value="22" required />
+          </div>
+          <div class="field full">
+            <label>Village / Sahi *</label>
+            <input class="input" name="village" value="Baliajodi, Kendrapada" required />
+          </div>
+          <div class="field">
+            <label>Role</label>
+            <select class="select" name="role">
+              <option>Batsman</option>
+              <option>Bowler</option>
+              <option selected>All-Rounder</option>
+              <option>Wicket-Keeper</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Jersey Size</label>
+            <select class="select" name="jerseySize">
+              <option>S</option><option>M</option><option selected>L</option><option>XL</option><option>XXL</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Payment Mode</label>
+            <select class="select" name="paymentMode">
+              <option value="CASH" selected>Cash (₹50)</option>
+              <option value="UPI">UPI (Verified)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>UTR / Receipt Note</label>
+            <input class="input" name="utr" value="CASH-GROUND" />
+          </div>
+        </div>
+        <div id="manualError" class="banner banner-err hidden" style="margin-top:0.8rem;"></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="cancelManualBtn">Cancel</button>
+          <button type="submit" class="btn btn-green" id="saveManualBtn">Save &amp; Verify Player</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/pass.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
